@@ -155,8 +155,8 @@ main{position:relative;min-height:100%;max-width:480px;margin:auto;padding:calc(
 <script>
 {
 // ===== Settings =====
-// Notification channel name — must match the channel the waiters subscribe to in the ntfy app
-const TOPIC = 'storiva-calls-7q4m';
+// Relay that sends the alert to the waiters (Cloudflare Worker)
+const RELAY = 'https://storiva-calls.yk6f6sng9d.workers.dev';
 const COOLDOWN = 60; // seconds between two requests from the same table
 
 const $ = id => document.getElementById(id);
@@ -168,9 +168,12 @@ const MSG = {
   pay:{title:'💳 Table '+table+' wants the bill', body:'The guest at table '+table+' would like to pay', tags:['credit_card'], ok:'Request received — your waiter is bringing the bill'}
 };
 
-async function send(title, message, tags){
-  const r = await fetch('https://ntfy.sh/', {method:'POST', body:JSON.stringify({topic:TOPIC, title, message, tags, priority:5})});
-  if(!r.ok) throw new Error(r.status);
+async function send(t, kind){
+  const ctl = new AbortController(), stop = setTimeout(() => ctl.abort(), 12000);
+  try{
+    const r = await fetch(RELAY, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({table:String(t), kind}), signal:ctl.signal});
+    if(!r.ok) throw new Error(r.status);
+  } finally { clearTimeout(stop); }
 }
 
 function store(k,v){try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v);}catch(e){return null}}
@@ -196,7 +199,7 @@ if(p.has('setup')){
   $('print').onclick = () => window.print();
   $('test').onclick = async () => {
     $('aNote').textContent = 'Sending…';
-    try{ await send('✅ Storiva test','The call system is working',['white_check_mark']); $('aNote').textContent='Sent — check that the alert reached the iPhone and the watch.'; }
+    try{ await send(0, 'service'); $('aNote').textContent='Sent — check that the alert reached the iPhone and the watch.'; }
     catch(e){ $('aNote').textContent='Could not send. Check the internet connection.'; }
   };
   gen();
@@ -238,7 +241,7 @@ if(table && !p.has('setup')){
     btns.forEach(x=>x.disabled=true);
     note.className='note'; note.textContent='Sending…';
     try{
-      await send(m.title, m.body, m.tags);
+      await send(table, b.dataset.kind);
       const until = Date.now() + COOLDOWN*1000;
       store('sv-until-'+table, until); store('sv-msg-'+table, m.ok);
       if(navigator.vibrate) navigator.vibrate(40);
