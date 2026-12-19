@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ستوريفا — نداء الطاولة</title>
+<title>Storiva — Table Service</title>
+<meta name="claude:search" content="Storiva café table page: guests call a waiter, request the bill, or open Games to play Rose Rally, Dominoes, Sudoku or Chess while they wait. Dark brown café theme with cream buttons and the Storiva logo.">
 <meta name="theme-color" content="#36231C">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600&family=Italiana&display=swap" rel="stylesheet">
 <style>
-/* ===== الإعداد: غيّر اسم القناة هنا وفي تطبيق ntfy عند النادل ===== */
 :root{--bg:#36231C;--bg2:rgba(54,35,28,.55);--cream:#F6E6CB;--soft:#e2cdb0;--line:rgba(246,230,203,.45)}
 *{box-sizing:border-box;margin:0;min-width:0}
 html,body{height:100%}
@@ -45,24 +45,32 @@ main{position:relative;min-height:100%;max-width:480px;margin:auto;padding:calc(
 .foot{margin-top:auto;font-size:13px;color:var(--soft);opacity:.7}
 </style>
   <section id="guest" class="hide" style="display:contents">
-    <div class="table"><small>طاولة رقم</small><b id="tno">—</b></div>
-    <p class="hello">أهلاً بك في ستوريفا كيف نقدر نخدمك؟</p>
+    <div class="table"><small>Table</small><b id="tno">—</b></div>
+    <p class="hello">Welcome to Storiva. How can we help you?</p>
     <div class="btns">
       <button class="btn main" id="bService" data-kind="service">
         <svg viewBox="0 0 24 24"><path d="M3 18h18M5 18a7 7 0 0 1 14 0M12 8V6M10 6h4"/></svg>
-        اطلب النادل
+        Call Waiter
       </button>
       <button class="btn" id="bPay" data-kind="pay">
         <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/></svg>
-        اطلب الحساب
+        Request Bill
+      </button>
+      <button class="btn play" data-go="games">
+        <svg viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="15.5" cy="11.5" r=".6"/><circle cx="17.5" cy="13.5" r=".6"/></svg>
+        Games
       </button>
     </div>
     <p class="note" id="note" aria-live="polite"></p>
   </section>
 
   <section id="noTable" class="hide" style="display:contents">
-    <div class="table"><small>مرحباً</small><b>✿</b></div>
-    <p class="hello">امسح الباركود الموجود على طاولتك لطلب الخدمة أو الحساب.</p>
+    <div class="table"><small>Welcome</small><b>✿</b></div>
+    <p class="hello">Scan the QR code on your table to call your waiter or request the bill.</p>
+    <div class="btns"><button class="btn play" data-go="games">
+      <svg viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="15.5" cy="11.5" r=".6"/><circle cx="17.5" cy="13.5" r=".6"/></svg>
+      Games
+    </button></div>
   </section>
 
 <style>
@@ -81,19 +89,60 @@ main{position:relative;min-height:100%;max-width:480px;margin:auto;padding:calc(
 .card .h{font-size:12px}
 @media print{body{background:#fff}.light,.setup,.logo,.sub,.foot{display:none!important}main{max-width:none;padding:0}.qrs{grid-template-columns:repeat(3,1fr)}.card{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
+
+<style>
+.btn.play{border-style:dashed}
+.gh{display:grid;gap:4px;margin-top:6px}
+.gh h1{font:400 40px/1.1 Italiana,Didot,"Times New Roman",serif;letter-spacing:2px}
+.gh p{color:var(--soft);font-size:16px}
+.games{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.game{display:grid;justify-items:center;align-content:center;gap:8px;min-height:168px;padding:18px 10px 16px;border-radius:22px;border:1px solid var(--line);background:var(--bg2);backdrop-filter:blur(4px);color:var(--cream);text-decoration:none;transition:transform .15s,background .2s}
+.game:active{transform:scale(.97)}
+.game:hover{background:rgba(54,35,28,.75)}
+.game:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+.game .ic{width:64px;height:64px;border-radius:50%;background:var(--cream);display:grid;place-items:center}
+.game .ic svg{width:36px;height:36px;fill:none;stroke:var(--bg);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.game b{font:500 19px/1.2 "El Messiri",serif}
+.game small{font-size:13px;color:var(--soft);line-height:1.35}
+.home{width:100%;min-height:62px;border-radius:20px;border:1px solid var(--cream);background:var(--cream);color:var(--bg);font:500 20px "El Messiri",serif;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer}
+.home svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.home:active{transform:scale(.98)}
+</style>
+  <section id="games" class="hide" style="display:contents">
+    <div class="gh"><h1>Games</h1><p>Something fun while you wait</p></div>
+    <nav class="games" aria-label="Games">
+      <a class="game" href="rose-rally.html">
+        <span class="ic"><svg viewBox="0 0 40 40"><path d="M5 24v-5l4-1 5-6h11l5 6 4 1v5"/><path d="M5 24h2M15 24h10M33 24h2"/><circle cx="11" cy="25" r="4"/><circle cx="29" cy="25" r="4"/><path d="M16 12v6M18 18h12"/><path d="M4 33h32" stroke-dasharray="2 3"/></svg></span>
+        <b>Rose Rally</b><small>Desert 4x4 race</small>
+      </a>
+      <a class="game" href="dominoes.html">
+        <span class="ic"><svg viewBox="0 0 40 40"><rect x="12" y="4" width="16" height="32" rx="3"/><path d="M12 20h16"/><circle cx="16.5" cy="9" r="1.2"/><circle cx="23.5" cy="15" r="1.2"/><circle cx="20" cy="12" r="1.2"/><circle cx="16.5" cy="25" r="1.2"/><circle cx="23.5" cy="25" r="1.2"/><circle cx="16.5" cy="31" r="1.2"/><circle cx="23.5" cy="31" r="1.2"/></svg></span>
+        <b>Dominoes</b><small>Play the computer</small>
+      </a>
+      <a class="game" href="sudoku.html">
+        <span class="ic"><svg viewBox="0 0 40 40"><rect x="6" y="6" width="28" height="28" rx="3"/><path d="M15.3 6v28M24.7 6v28M6 15.3h28M6 24.7h28"/><path d="M9.5 9.5l2.5 2.5M28 19l2 2" /><path d="M19 28.5h2.5"/></svg></span>
+        <b>Sudoku</b><small>Four levels</small>
+      </a>
+      <a class="game" href="chess.html">
+        <span class="ic"><svg viewBox="0 0 40 40"><path d="M12 34h18M13.5 30h15"/><path d="M15 30c0-5 3-7 3-10l-5 1c-2 .4-3-1.6-2-3l6-8c1-1.4 2.5-3 5-3 5 0 8 5 8 12 0 4-1 7-1.5 11"/><circle cx="20" cy="12" r=".8"/></svg></span>
+        <b>Chess</b><small>Computer or a friend</small>
+      </a>
+    </nav>
+    <button class="home" id="homeBtn" type="button"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>Home</button>
+  </section>
   <section id="admin" class="hide" style="display:contents">
     <div class="setup">
-      <h2>إعداد نظام النداء</h2>
-      <label>عدد الطاولات
+      <h2>Call System Setup</h2>
+      <label>Number of tables
         <input id="count" type="number" min="1" max="99" value="12" inputmode="numeric">
       </label>
-      <label>رابط الصفحة (يتعبّى تلقائياً)
+      <label>Page link (filled in automatically)
         <input id="base" type="url" dir="ltr">
       </label>
       <div class="row">
-        <button class="btn main" id="gen">إنشاء الباركودات</button>
-        <button class="btn" id="print">طباعة</button>
-        <button class="btn" id="test">إشعار تجريبي</button>
+        <button class="btn main" id="gen">Create QR Codes</button>
+        <button class="btn" id="print">Print</button>
+        <button class="btn" id="test">Test Notification</button>
       </div>
       <p class="note" id="aNote" style="min-height:0"></p>
     </div>
@@ -105,23 +154,26 @@ main{position:relative;min-height:100%;max-width:480px;margin:auto;padding:calc(
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 {
-// ===== الإعداد =====
-// اسم قناة الإشعارات — يجب أن يطابق القناة المشترك بها النادل في تطبيق ntfy
-const TOPIC = 'storiva-calls-7q4m';
-const COOLDOWN = 60; // ثواني بين كل طلب وطلب من نفس الطاولة
+// ===== Settings =====
+// Relay that sends the alert to the waiters (Cloudflare Worker)
+const RELAY = 'https://storiva-calls.yk6f6sng9d.workers.dev';
+const COOLDOWN = 60; // seconds between two requests from the same table
 
 const $ = id => document.getElementById(id);
 const p = new URLSearchParams(location.search);
 const table = (p.get('t') || p.get('table') || '').replace(/[^0-9A-Za-z]/g,'').slice(0,4);
 
 const MSG = {
-  service:{title:'🛎️ طاولة '+table+' تطلب خدمة', body:'الزبون في طاولة '+table+' يحتاج النادل', tags:['bellhop_bell'], ok:'وصل طلبك، النادل جاي لك الحين'},
-  pay:{title:'💳 طاولة '+table+' تطلب الحساب', body:'الزبون في طاولة '+table+' يريد الدفع', tags:['credit_card'], ok:'وصل طلبك، النادل جاي بالحساب الحين'}
+  service:{title:'🛎️ Table '+table+' needs service', body:'The guest at table '+table+' is calling a waiter', tags:['bellhop_bell'], ok:'Request received — your waiter is on the way'},
+  pay:{title:'💳 Table '+table+' wants the bill', body:'The guest at table '+table+' would like to pay', tags:['credit_card'], ok:'Request received — your waiter is bringing the bill'}
 };
 
-async function send(title, message, tags){
-  const r = await fetch('https://ntfy.sh/', {method:'POST', body:JSON.stringify({topic:TOPIC, title, message, tags, priority:5})});
-  if(!r.ok) throw new Error(r.status);
+async function send(t, kind){
+  const ctl = new AbortController(), stop = setTimeout(() => ctl.abort(), 12000);
+  try{
+    const r = await fetch(RELAY, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({table:String(t), kind}), signal:ctl.signal});
+    if(!r.ok) throw new Error(r.status);
+  } finally { clearTimeout(stop); }
 }
 
 function store(k,v){try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v);}catch(e){return null}}
@@ -135,8 +187,8 @@ if(p.has('setup')){
     const box = $('qrs'); box.innerHTML = '';
     for(let i=1;i<=n;i++){
       const c = document.createElement('div'); c.className='card';
-      c.innerHTML = '<img class="l" src="'+document.querySelector('.logo').src+'" alt="STORIVA"><div class="s">Every moment has a story</div><div class="q"></div><div class="t"></div><div class="h">امسح لطلب النادل أو الحساب</div>';
-      c.querySelector('.t').textContent = 'طاولة ' + i;
+      c.innerHTML = '<img class="l" src="'+document.querySelector('.logo').src+'" alt="STORIVA"><div class="s">Every moment has a story</div><div class="q"></div><div class="t"></div><div class="h">Scan to call a waiter, get the bill or play</div>';
+      c.querySelector('.t').textContent = 'Table ' + i;
       box.appendChild(c);
       const url = base + '?t=' + i;
       if(window.QRCode) new QRCode(c.querySelector('.q'), {text:url, width:240, height:240, colorDark:'#36231C', colorLight:'#ffffff', correctLevel:QRCode.CorrectLevel.M});
@@ -146,15 +198,27 @@ if(p.has('setup')){
   $('gen').onclick = gen;
   $('print').onclick = () => window.print();
   $('test').onclick = async () => {
-    $('aNote').textContent = 'جاري الإرسال…';
-    try{ await send('✅ تجربة ستوريفا','نظام النداء يعمل بنجاح',['white_check_mark']); $('aNote').textContent='تم الإرسال — تأكد أن الإشعار وصل للآيفون والساعة.'; }
-    catch(e){ $('aNote').textContent='تعذر الإرسال، تأكد من الإنترنت.'; }
+    $('aNote').textContent = 'Sending…';
+    try{ await send(0, 'service'); $('aNote').textContent='Sent — check that the alert reached the iPhone and the watch.'; }
+    catch(e){ $('aNote').textContent='Could not send. Check the internet connection.'; }
   };
   gen();
-} else if(!table){
-  $('noTable').classList.remove('hide');
 } else {
-  $('guest').classList.remove('hide');
+  // remember the table so the games' Home button brings the guest back here
+  if(table) store('sv-table', table);
+  const homeView = table ? 'guest' : 'noTable';
+  const show = v => {
+    ['guest','noTable','games'].forEach(id => $(id).classList.toggle('hide', id !== v));
+    window.scrollTo(0, 0);
+  };
+  const route = () => show(location.hash === '#games' ? 'games' : homeView);
+  document.querySelectorAll('[data-go="games"]').forEach(b => b.onclick = () => { location.hash = 'games'; });
+  $('homeBtn').onclick = () => { if(location.hash) history.pushState(null, '', location.pathname + location.search); route(); };
+  window.addEventListener('hashchange', route);
+  window.addEventListener('popstate', route);
+  route();
+}
+if(table && !p.has('setup')){
   $('tno').textContent = table;
   const note = $('note');
   const btns = [$('bService'), $('bPay')];
@@ -166,25 +230,25 @@ if(p.has('setup')){
       if(left <= 0){ clearInterval(timer); btns.forEach(b=>b.disabled=false); note.className='note'; note.textContent=''; return; }
       btns.forEach(b=>b.disabled=true);
       note.className = 'note ok';
-      note.textContent = okText + ' — تقدر تطلب مرة ثانية بعد ' + left + ' ث';
+      note.textContent = okText + ' — you can call again in ' + left + 's';
     };
     tick(); timer = setInterval(tick, 1000);
   };
   const saved = +store('sv-until-'+table) || 0;
-  if(saved > Date.now()) lock(saved, store('sv-msg-'+table) || 'وصل طلبك');
+  if(saved > Date.now()) lock(saved, store('sv-msg-'+table) || 'Request received');
   btns.forEach(b => b.onclick = async () => {
     const m = MSG[b.dataset.kind];
     btns.forEach(x=>x.disabled=true);
-    note.className='note'; note.textContent='جاري الإرسال…';
+    note.className='note'; note.textContent='Sending…';
     try{
-      await send(m.title, m.body, m.tags);
+      await send(table, b.dataset.kind);
       const until = Date.now() + COOLDOWN*1000;
       store('sv-until-'+table, until); store('sv-msg-'+table, m.ok);
       if(navigator.vibrate) navigator.vibrate(40);
       lock(until, m.ok);
     }catch(e){
       btns.forEach(x=>x.disabled=false);
-      note.textContent = 'ما قدرنا نرسل الطلب، تأكد من الإنترنت وحاول مرة ثانية.';
+      note.textContent = 'We couldn\'t send your request. Check the internet and try again.';
     }
   });
 }
